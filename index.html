@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family: "Courier New", monospace;
+    overflow:hidden;
+    text-align:center;
+}
+
+/* Estrellas */
+.estrella{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    animation: brillar 2s infinite alternate;
+}
+@keyframes brillar{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* Secciones */
+.seccion{
+    display:none;
+    position:absolute;
+    width:100%;
+    top:50%;
+    transform:translateY(-50%);
+    padding:40px;
+}
+
+/* Texto máquina */
+.texto{
+    font-size:28px;
+    border-right:3px solid white;
+    display:inline-block;
+    padding-right:5px;
+    white-space:pre-wrap;
+}
+
+/* Sobre */
+#sobre{
+    font-size:120px;
+    cursor:pointer;
+    animation: flotar 2s infinite ease-in-out;
+}
+@keyframes flotar{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+/* Mundo */
+.mundo{
+    font-size:50px;
+    animation: girar 4s linear infinite;
+    margin-top:20px;
+}
+@keyframes girar{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* Pareja */
+.pareja{
+    font-size:40px;
+    margin-top:20px;
+    animation: caminar 2s infinite alternate;
+}
+@keyframes caminar{
+    from{transform:translateX(-10px);}
+    to{transform:translateX(10px);}
+}
+
+/* Flores */
+.flores{
+    font-size:35px;
+    margin-top:20px;
+    animation: mover 3s infinite alternate;
+}
+@keyframes mover{
+    from{transform:translateY(0);}
+    to{transform:translateY(-10px);}
+}
+
+/* Corazón */
+.corazon{
+    width:70px;
+    height:70px;
+    background:red;
+    position:relative;
+    transform:rotate(-45deg);
+    margin:30px auto;
+    animation: latir 1s infinite;
+}
+.corazon:before,
+.corazon:after{
+    content:"";
+    width:70px;
+    height:70px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+}
+.corazon:before{ top:-35px; left:0; }
+.corazon:after{ left:35px; top:0; }
+
+@keyframes latir{
+    0%{transform:rotate(-45deg) scale(1);}
+    50%{transform:rotate(-45deg) scale(1.2);}
+    100%{transform:rotate(-45deg) scale(1);}
+}
+
+#contador{
+    font-size:26px;
+    margin-top:20px;
+}
+
+#teamo{
+    font-size:42px;
+    color:#ffd6e7;
+    margin-top:30px;
+}
+
+/* Fuegos artificiales */
+.firework{
+    position:absolute;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    animation: explosion 1s ease-out forwards;
+}
+@keyframes explosion{
+    from{transform:scale(1);}
+    to{transform:scale(20); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sobre inicio -->
+<div id="inicio" class="seccion" style="display:block;">
+<div id="sobre" onclick="abrirCarta()">✉️</div>
+<h2>Abrir carta</h2>
+</div>
+
+<!-- Sección 1 -->
+<div id="s1" class="seccion">
+<div id="t1" class="texto"></div>
+<div class="mundo">🌎</div>
+<button onclick="siguiente(1)">Toca para ver el siguiente</button>
+</div>
+
+<!-- Sección 2 -->
+<div id="s2" class="seccion">
+<div id="t2" class="texto"></div>
+<div class="pareja">🧍‍♂️❤️🧍‍♀️</div>
+<button onclick="siguiente(2)">Siguiente</button>
+</div>
+
+<!-- Sección 3 -->
+<div id="s3" class="seccion">
+<div id="t3" class="texto"></div>
+<div class="flores">🌹🌹🌹🌹🌹</div>
+<button onclick="siguiente(3)">Siguiente</button>
+</div>
+
+<!-- Sección 4 -->
+<div id="s4" class="seccion">
+<div id="t4" class="texto"></div>
+<button onclick="siguiente(4)">Siguiente</button>
+</div>
+
+<!-- Final -->
+<div id="s5" class="seccion">
+<p>
+Solo me queda agradecer que esté conmigo y gracias por este año.
+</p>
+
+<h2>Recuerde que:</h2>
+<h3>Mi amor por usted comenzó hace:</h3>
+<div id="contador"></div>
+
+<div id="teamo">Te amo demasiado</div>
+<div>Atentamente<br>Manu</div>
+
+<div class="corazon"></div>
+
+<br><br>
+<p>
+Video para usted:<br>
+<a href="https://drive.google.com/file/d/1jR5WSFX6VxloF9jEycVvWZxGzsXxBcjb/view?usp=drivesdk" target="_blank" style="color:#ffd6e7; font-size:20px;">
+https://drive.google.com/file/d/1jR5WSFX6VxloF9jEycVvWZxGzsXxBcjb/view?usp=drivesdk
+</a>
+</p>
+
+</div>
+
+<script>
+/* Estrellas */
+for(let i=0;i<150;i++){
+    let estrella = document.createElement("div");
+    estrella.className="estrella";
+    estrella.style.left = Math.random()*100+"%";
+    estrella.style.top = Math.random()*100+"%";
+    document.body.appendChild(estrella);
+}
+
+/* Textos */
+let textos = [
+"Para mi hermoso novio Davi’s:",
+"Si pudiera elegir un momento para repetir, sería cualquiera en el que estemos juntos. Porque no importa el día, la hora o el lugar, cuando estoy contigo todo se siente correcto, como si el mundo por fin encontrara su equilibrio. Eres ese lugar donde mi mente descansa, donde mi corazón se siente en casa y donde la vida se vuelve más bonita.",
+"Lo bonito de lo nuestro es que no empezó perfecto, pero empezó real, y eso lo hace aún más especial. Hemos construido poco a poco algo que es nuestro, algo que se siente tranquilo, bonito, sincero y fuerte. No somos una historia perfecta, somos una historia verdadera.",
+"Gracias por llegar a mi vida, por quedarte, por enseñarme tanto y por hacerme sentir tan querido. Si me preguntaran otra vez dónde quisiera estar, siempre voy a elegir el mismo lugar: contigo."
+];
+
+function escribir(texto, elemento){
+    let i=0;
+    elemento.innerHTML="";
+    let intervalo = setInterval(function(){
+        elemento.innerHTML += texto.charAt(i);
+        i++;
+        if(i >= texto.length){
+            clearInterval(intervalo);
+        }
+    },40);
+}
+
+function abrirCarta(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("s1").style.display="block";
+    escribir(textos[0], document.getElementById("t1"));
+}
+
+function siguiente(num){
+    document.getElementById("s"+num).style.display="none";
+    let siguiente = num+1;
+    document.getElementById("s"+siguiente).style.display="block";
+
+    if(siguiente <= 4){
+        escribir(textos[siguiente-1], document.getElementById("t"+siguiente));
+    }
+
+    if(siguiente == 5){
+        fuegosArtificiales();
+    }
+}
+
+/* Contador */
+function iniciarContador(){
+    let inicioFecha = new Date("2025-04-08T00:00:00");
+
+    setInterval(function(){
+        let ahora = new Date();
+        let diff = ahora - inicioFecha;
+
+        let dias = Math.floor(diff / (1000*60*60*24));
+        let horas = Math.floor(diff / (1000*60*60)) % 24;
+        let minutos = Math.floor(diff / (1000*60)) % 60;
+        let segundos = Math.floor(diff / 1000) % 60;
+
+        document.getElementById("contador").innerHTML =
+            dias + " días " +
+            horas + " horas " +
+            minutos + " minutos " +
+            segundos + " segundos";
+    },1000);
+}
+iniciarContador();
+
+/* Fuegos artificiales */
+function fuegosArtificiales(){
+    setInterval(function(){
+        let firework = document.createElement("div");
+        firework.className = "firework";
+        firework.style.background = "hsl(" + Math.random()*360 + ",100%,50%)";
+        firework.style.left = Math.random()*100 + "%";
+        firework.style.top = Math.random()*100 + "%";
+        document.body.appendChild(firework);
+
+        setTimeout(()=>{ firework.remove(); },1000);
+    },500);
+}
+</script>
+
+</body>
+</html>
